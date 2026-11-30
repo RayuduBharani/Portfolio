@@ -166,3 +166,26 @@ export function leetcodePreview({
     </span>
   )
 }
+
+/**
+ * Hover-card content for the resume: the PDF itself, rendered by the browser's PDF viewer.
+ * It's served from this site, so unlike external pages it can be embedded.
+ */
+export function ResumePreviewCard({ href }: { href: string }) {
+  return (
+    <span className="block w-[260px] rounded-lg bg-neutral-50 p-2 text-left text-neutral-900">
+      <span className="relative block h-[336px] overflow-hidden rounded-md bg-white ring-1 ring-neutral-200">
+        <iframe
+          src={`${href}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+          title="Resume preview"
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 size-full border-0"
+        />
+      </span>
+      <span className="mt-2 flex items-center justify-between px-1 text-[11px] text-neutral-500">
+        <span className="font-medium text-neutral-900">Rayudu Bharani · Resume</span>
+        <span>PDF · 1 page</span>
+      </span>
+    </span>
+  )
+}
