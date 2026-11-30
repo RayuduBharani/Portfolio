@@ -12,7 +12,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import { ContainerTextFlip } from '../ui/container-text-flip';
 import { cn } from '@/lib/utils';
 import { LinkPreview } from "@/components/ui/link-preview"
-import { socialPreview } from "@/components/social-preview"
+import { ResumePreviewCard, socialPreview } from "@/components/social-preview"
 
 export default function HomePage() {
   const socials = [
@@ -140,9 +140,15 @@ export default function HomePage() {
           <motion.div
             {...rise(afterWords + 0.8)}
             className='flex gap-5'>
-            <Button asChild variant="default">
-              <a href="/Rayudu_Bharani_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-            </Button>
+            <LinkPreview
+              url="/Rayudu_Bharani_Resume.pdf"
+              card={<ResumePreviewCard href="/Rayudu_Bharani_Resume.pdf" />}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants(), "dark:text-primary-foreground")}
+            >
+              Resume
+            </LinkPreview>
             <Button asChild variant="outline">
               <Link href="#projects">My Work</Link>
             </Button>

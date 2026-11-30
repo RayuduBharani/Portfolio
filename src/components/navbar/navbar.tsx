@@ -5,11 +5,14 @@ import {
     NavigationMenuLink,
     NavigationMenuList,
 } from "@/components/ui/navigation-menu"
-import { Button } from '../ui/button'
+import { buttonVariants } from '../ui/button'
 import { ModeToggle } from '../mode'
 import MobileNav from './sheet'
 import { items } from '@/lib/utils'
 import Link from 'next/link'
+import { LinkPreview } from "@/components/ui/link-preview"
+import { ResumePreviewCard } from "@/components/social-preview"
+import { cn } from "@/lib/utils"
 
 export default function Navbar() {
     return (
@@ -33,7 +36,15 @@ export default function Navbar() {
                             ))}
                         </NavigationMenuItem>
                         <ModeToggle />
-                        <Button><Link href={"/Rayudu_Bharani_Resume.pdf"} target='_blank' rel='noopener noreferrer'>Resume</Link></Button>
+                        <LinkPreview
+                            url="/Rayudu_Bharani_Resume.pdf"
+                            card={<ResumePreviewCard href="/Rayudu_Bharani_Resume.pdf" />}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(buttonVariants(), "dark:text-primary-foreground")}
+                        >
+                            Resume
+                        </LinkPreview>
                     </NavigationMenuList>
                 </NavigationMenu>
             </div>
