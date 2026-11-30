@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Rayudu Bharani Portfolio',
     short_name: 'RB Portfolio',
-    description: 'Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies.',
+    description: 'Rayudu Bharani — Software Engineer focused on backend and full stack development.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

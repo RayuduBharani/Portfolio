@@ -16,7 +16,7 @@ export default function Navbar() {
         <div className='w-full h-[4.5rem] bg-background flex items-center justify-between max-sm:px-2 sm:px-8 fixed z-50'>
             <div className='w-[30%] h-full flex items-center justify-start'>
                 <p className='hidden sm:block font-bold text-xl text-primary'><Link href={"#home"}>Bharani <span className='hidden md:inline'>Rayudu</span></Link></p>
-                <Link href={"#home"}><img src="RB_1.png" className='w-9 h-9 max-sm:inline hidden' alt="" /></Link>
+                <Link href={"#home"}><img src="/RB_1.png" className='w-9 h-9 max-sm:inline hidden' alt="" /></Link>
             </div>
             <div className='w-[70%] h-full justify-end hidden md:flex'>
                 <NavigationMenu>
@@ -33,7 +33,7 @@ export default function Navbar() {
                             ))}
                         </NavigationMenuItem>
                         <ModeToggle />
-                        <Button><Link href={"https://drive.google.com/file/d/1VKlH9BHpncDNt8_mAfuIrrlsjxQaxG4d/view?usp=sharing"} target='_blank'>Resume</Link></Button>
+                        <Button><Link href={"/Rayudu_Bharani_Resume.pdf"} target='_blank' rel='noopener noreferrer'>Resume</Link></Button>
                     </NavigationMenuList>
                 </NavigationMenu>
             </div>
