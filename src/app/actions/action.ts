@@ -155,3 +155,55 @@ function formatTimestamp(timestamp: string): string {
 }
 
 
+
+export type LeetCodeCalendar = {
+    years: number[]
+    // year -> { unixSecondsAtUtcMidnight: submissions }
+    calendars: Record<number, Record<string, number>>
+    streaks: Record<number, number>
+    activeDays: Record<number, number>
+}
+
+const CALENDAR_QUERY = `
+    query userProfileCalendar($username: String!, $year: Int) {
+      matchedUser(username: $username) {
+        userCalendar(year: $year) {
+          activeYears
+          streak
+          totalActiveDays
+          submissionCalendar
+        }
+      }
+    }
+`
+
+async function fetchCalendarYear(username: string, year?: number) {
+    const res = await fetch("https://leetcode.com/graphql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Referer: "https://leetcode.com" },
+        body: JSON.stringify({ query: CALENDAR_QUERY, variables: year ? { username, year } : { username } }),
+        next: { revalidate: 3600 },
+    })
+    const json = await res.json()
+    const cal = json?.data?.matchedUser?.userCalendar
+    if (!res.ok || !cal) throw new Error("Failed to fetch LeetCode calendar")
+    return cal as { activeYears: number[]; streak: number; totalActiveDays: number; submissionCalendar: string }
+}
+
+// Every active year's calendar, so the client can build "past one year" and per-year views.
+export const LeetcodeCalendar = async (username: string): Promise<LeetCodeCalendar | null> => {
+    try {
+        const first = await fetchCalendarYear(username)
+        const years = [...first.activeYears].sort((a, b) => b - a)
+        const all = await Promise.all(years.map((y) => fetchCalendarYear(username, y)))
+        const out: LeetCodeCalendar = { years, calendars: {}, streaks: {}, activeDays: {} }
+        years.forEach((y, i) => {
+            out.calendars[y] = JSON.parse(all[i].submissionCalendar || "{}")
+            out.streaks[y] = all[i].streak
+            out.activeDays[y] = all[i].totalActiveDays
+        })
+        return out
+    } catch {
+        return null
+    }
+}

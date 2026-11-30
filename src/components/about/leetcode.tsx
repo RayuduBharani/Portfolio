@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { LinkPreview } from "@/components/ui/link-preview"
+import { leetcodePreview } from "@/components/social-preview"
 
 export default function LeetCodeProgress({ 
   leetcodeProfileInfo,
@@ -107,16 +108,24 @@ export default function LeetCodeProgress({
           className="space-y-4"
         >
           {/* Profile Link */}
-          <Link
-            href={`https://leetcode.com/${leetcodeProfileInfo.username}/`}
+          <LinkPreview
+            url={`https://leetcode.com/${leetcodeProfileInfo.username}/`}
+            card={leetcodePreview({
+              username: leetcodeProfileInfo.username,
+              solved: leetcodeProfileInfo.solved.all,
+              total: totals.all,
+              easy: leetcodeProfileInfo.solved.easy,
+              medium: leetcodeProfileInfo.solved.medium,
+              hard: leetcodeProfileInfo.solved.hard,
+            })}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors text-sm"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors text-sm"
           >
             <code className="text-xs text-foreground">&lt;/&gt;</code>
             <span className="text-foreground font-medium">Profile</span>
             <ExternalLink className="w-3 h-3 text-muted-foreground" />
-          </Link>
+          </LinkPreview>
 
           {/* Circular Progress */}
           <div className="relative w-32 h-32 mx-auto">
@@ -213,7 +222,7 @@ export default function LeetCodeProgress({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="rounded-lg p-4 border bg-card hover:bg-accent/50 transition-colors"
+            className="rounded-xl p-4 border bg-card hover:bg-accent/50 transition-colors"
           >
             <div className="flex items-center gap-2 mb-3">
               <div className="w-2 h-2 rounded-full bg-green-500"></div>
@@ -241,7 +250,7 @@ export default function LeetCodeProgress({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="rounded-lg p-4 border bg-card hover:bg-accent/50 transition-colors"
+            className="rounded-xl p-4 border bg-card hover:bg-accent/50 transition-colors"
           >
             <div className="flex items-center gap-2 mb-3">
               <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
@@ -269,7 +278,7 @@ export default function LeetCodeProgress({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="rounded-lg p-4 border bg-card hover:bg-accent/50 transition-colors"
+            className="rounded-xl p-4 border bg-card hover:bg-accent/50 transition-colors"
           >
             <div className="flex items-center gap-2 mb-3">
               <div className="w-2 h-2 rounded-full bg-red-500"></div>
@@ -298,7 +307,7 @@ export default function LeetCodeProgress({
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="rounded-lg p-4 border bg-card md:col-span-2 lg:col-span-1"
+          className="rounded-xl p-4 border bg-card md:col-span-2 lg:col-span-1"
         >
           <h3 className="text-base font-bold text-foreground mb-1">
             Recent Submissions <span className="text-muted-foreground text-xs font-normal">(10 latest)</span>

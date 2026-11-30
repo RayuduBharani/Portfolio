@@ -4,7 +4,7 @@ export default function Footer() {
   
   return (
     <div className='w-full h-fit text-text'>
-      <p className='text-center text-sm'>&copy;{currentYear} All rights reserved.</p>
+      <p className='text-center text-sm'>&copy; {currentYear} Rayudu Bharani</p>
     </div>
   )
 }

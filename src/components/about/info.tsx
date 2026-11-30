@@ -3,20 +3,24 @@
 import React from 'react'
 import Image from "next/image"
 import LeetcodePage from './leetcode'
+import LeetCodeHeatmap from './heatmap'
+import type { LeetCodeCalendar } from '@/app/actions/action'
 import { motion } from "framer-motion"
 
 export default function AboutInfo({ 
   leetcodeProfileInfo, 
-  recentSubmissions 
+  recentSubmissions,
+  calendar
 }: { 
-  leetcodeProfileInfo: LeetCodeProfile,
+  leetcodeProfileInfo: LeetCodeProfile | null,
   recentSubmissions: Array<{
     title: string;
     titleSlug: string;
     time: string;
     status: string;
     language: string;
-  }>
+  }>,
+  calendar: LeetCodeCalendar | null
 }) {
   return (
     <div className="max-w-7xl mx-auto space-y-8 md:space-y-12 lg:space-y-16 py-4 px-4 sm:px-6 md:py-8">
@@ -41,14 +45,14 @@ export default function AboutInfo({
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-lg overflow-hidden flex-shrink-0"
+          className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-xl overflow-hidden flex-shrink-0"
         >
           <Image
             width={256}
             height={256}
             src="/img.jpeg"
             alt="Bharani Rayudu"
-            className="w-full h-full rounded-full object-cover"
+            className="w-full h-full rounded-xl object-cover"
           />
         </motion.div>
 
@@ -60,7 +64,7 @@ export default function AboutInfo({
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
           className="w-full"
         >
-          <h2 className="text-lg sm:text-xl font-semibold mb-3 md:mb-4 text-center md:text-left">Hello, I&apos;m Bharani Rayudu</h2>
+          <h2 className="text-lg sm:text-xl font-semibold mb-3 md:mb-4 text-center md:text-left">Rayudu Bharani</h2>
           <div className="space-y-3 md:space-y-4 text-muted-foreground text-sm sm:text-base text-center md:text-left">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -68,7 +72,7 @@ export default function AboutInfo({
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              Full-Stack Web Developer from Andhra Pradesh with a passion for building scalable and efficient web applications. Currently pursuing B.Tech in Computer Science & Data Science at KIET.
+              I am a Full Stack Engineer at Tamada Media, Hyderabad, where I develop and maintain backend services for production web and mobile applications. My work covers API design, authentication and authorization, Redis caching, rate limiting, PostgreSQL and AWS EC2 deployments.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -76,24 +80,17 @@ export default function AboutInfo({
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.5, delay: 0.5 }}
             >
-              I focus on creating solutions that make a real difference, constantly learning and improving my craft through diverse projects—from responsive websites to complex full-stack applications.
+              Previously, as an intern at Dridha Technologies, I built the Student Ambassador Platform, now used by more than 500 students, and contributed to DailyMattr. I hold a B.Tech in Computer Science from KIET (2026) and have solved over 465 data structures and algorithms problems.
             </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className="text-xs sm:text-sm italic opacity-80 pt-2"
-            >
-              &quot;Code with passion, learn with purpose, and build a future that inspires.&quot; - Bharani
-            </motion.p>
+
           </div>
         </motion.div>
       </div>
 
 
       {/* LeetCode Section */}
-      <LeetcodePage leetcodeProfileInfo={leetcodeProfileInfo} recentSubmissions={recentSubmissions} />
+      {leetcodeProfileInfo && <LeetcodePage leetcodeProfileInfo={leetcodeProfileInfo} recentSubmissions={recentSubmissions} />}
+      {calendar && <div className="-mt-6 md:-mt-8 lg:-mt-12"><LeetCodeHeatmap data={calendar} /></div>}
     </div>
   )
 }

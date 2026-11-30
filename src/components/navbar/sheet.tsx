@@ -50,7 +50,7 @@ export default function MobileNav() {
                                     </NavigationMenuLink>
                                 ))}
                                 <Button asChild className='mb-5'>
-                                    <Link href="https://drive.google.com/file/d/1VKlH9BHpncDNt8_mAfuIrrlsjxQaxG4d/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</Link>
+                                    <Link href="/Rayudu_Bharani_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</Link>
                                 </Button>
                             </NavigationMenuItem>
                         </NavigationMenuList>
